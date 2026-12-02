@@ -1,9 +1,7 @@
 name: post
 on:
   workflow_dispatch:
-  schedule:  # TEMP-TEST
-    - cron: "*/10 * * * *"
-  # IST slots 00:30 12:30 13:30 15:00 18:00 20:00 21:00 22:30, each with a +25 min retry (UTC below)
+  schedule:  # IST slots 00:30 12:30 13:30 15:00 18:00 20:00 21:00 22:30, each with a +25 min retry (UTC below)
     - cron: "0,25 19 * * *"
     - cron: "0,25 7 * * *"
     - cron: "0,25 8 * * *"
