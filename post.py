@@ -22,6 +22,7 @@ for e in json.loads((W / "manifest.json").read_text()):
     rec = json.loads(done_f.read_text()) if done_f.exists() else {"slot": e["slot"], "at": now.isoformat()}
     for key, fn, suf in (("instagram", M.ig_publish, "_IG.mp4"), ("facebook", M.fb_publish, "_FB.mp4")):
         if (rec.get(key) or {}).get("id"): continue  # already live from an earlier run
+        if key == "instagram" and e.get("ig") is False: continue  # Facebook-only clip (IG capped at 4/day)
         try:
             gh("release", "download", TAG, "-p", cid + suf, "-D", str(W), "--clobber", check=False)
             pid, link = fn(d, W / (cid + suf), e["caption"])
