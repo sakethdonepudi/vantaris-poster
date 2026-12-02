@@ -1,24 +1,15 @@
 name: post
 on:
-  workflow_dispatch:
-  schedule:  # IST slots 00:30 12:30 13:30 15:00 18:00 20:00 21:00 22:30, each with a +25 min retry (UTC below)
-    - cron: "0,25 19 * * *"
-    - cron: "0,25 7 * * *"
-    - cron: "0,25 8 * * *"
-    - cron: "30,55 9 * * *"
-    - cron: "30,55 12 * * *"
-    - cron: "30,55 14 * * *"
-    - cron: "30,55 15 * * *"
-    - cron: "0,25 17 * * *"
+  workflow_dispatch:  # started by the Mac after each export, then restarts itself (GitHub cron never fires on this account)
 concurrency: { group: post, cancel-in-progress: false }
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions: { contents: write }
+    timeout-minutes: 350
+    permissions: { contents: write, actions: write }
     steps:
       - uses: actions/checkout@v4
-      - run: python3 post.py
+      - run: python3 -u post.py
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
