@@ -1,6 +1,8 @@
 name: post
 on:
-  workflow_dispatch:  # started by the Mac after each export, then restarts itself (GitHub cron never fires on this account)
+  workflow_dispatch:
+    inputs: { life_s: { description: 'test only: seconds before handover', required: false, default: '' } }
+  # started by the Mac after each export, then restarts itself (GitHub cron never fires on this account)
 concurrency: { group: post, cancel-in-progress: false }
 jobs:
   post:
@@ -13,6 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          LIFE_S: ${{ inputs.life_s }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_IG_ID: ${{ secrets.META_IG_ID }}

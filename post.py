@@ -16,7 +16,7 @@ import meta_publish as M
 M.notify = lambda *a, **k: None
 d = {k: os.environ[k] for k in ("META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_ID")}
 late = dt.timedelta(minutes=int(os.environ.get("LATE_MIN", "90")))
-t0, LIFE = time.time(), 5 * 3600 + 20 * 60  # job limit is 6 h
+t0, LIFE = time.time(), int(os.environ.get("LIFE_S") or 5 * 3600 + 20 * 60)  # job limit is 6 h; LIFE_S only for tests
 failed = False
 
 
